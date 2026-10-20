@@ -39,29 +39,48 @@ const CartDrawer = () => {
           {cart.length === 0 ? (
             <p className="empty">Tu carrito está vacío</p>
           ) : (
-            cart.map((item) => (
-              <div key={item.id} className="drawer-item">
-                <img src={getOptimizedImageUrl(item.img, 120)} alt={item.name} />
+            cart.map((item) => {
+              const limite = item.stock ?? Infinity;
+              const sinMasStock = item.quantity >= limite;
 
-                <div className="info">
-                  <p>{item.name}</p>
-                  <span>${item.price}</span>
+              return (
+                <div key={item.id} className="drawer-item">
+                  <img src={getOptimizedImageUrl(item.img, 120)} alt={item.name} />
 
-                  <div className="qty">
-                    <button onClick={() => updateQuantity(item.id, -1)}>-</button>
-                    <span>{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.id, 1)}>+</button>
+                  <div className="info">
+                    <p>{item.name}</p>
+                    <span>${item.price}</span>
+
+                    <div className="qty">
+                      <button
+                        onClick={() => updateQuantity(item.id, -1)}
+                        disabled={item.quantity <= 1}
+                      >
+                        -
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button
+                        onClick={() => updateQuantity(item.id, 1)}
+                        disabled={sinMasStock}
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    {sinMasStock && (
+                      <small className="sin-stock">No hay más stock disponible</small>
+                    )}
                   </div>
-                </div>
 
-                <button
-                  className="remove"
-                  onClick={() => removeItem(item.id)}
-                >
-                  ✕
-                </button>
-              </div>
-            ))
+                  <button
+                    className="remove"
+                    onClick={() => removeItem(item.id)}
+                  >
+                    ✕
+                  </button>
+                </div>
+              );
+            })
           )}
         </div>
 

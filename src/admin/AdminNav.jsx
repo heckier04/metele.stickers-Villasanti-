@@ -31,11 +31,6 @@ const IconFilm = () => (
     <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />
   </svg>
 );
-const IconFolder = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
-  </svg>
-);
 const IconMoney = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8">
     <circle cx="12" cy="12" r="9" /><path d="M9 15c0 1 1 1.5 3 1.5s3-.7 3-1.7c0-2.3-6-1-6-3.3 0-1 1-1.7 3-1.7s3 .5 3 1.5M12 6.5v11" />
@@ -71,7 +66,6 @@ export const AdminNav = ({ currentPage }) => {
     { label: 'Stock', path: '/admin/stock', Icon: IconWarning },
     { label: 'Promociones', path: '/admin/promos', Icon: IconGift },
     { label: 'Slider', path: '/admin/slider', Icon: IconFilm },
-    { label: 'Organizar Tienda', path: '/admin/organizacion', Icon: IconFolder },
     { label: 'Rentabilidad', path: '/admin/rentabilidad', Icon: IconMoney },
     { label: 'Pedidos', path: '/admin/pedidos', Icon: IconReceipt },
     { label: 'Packs Mayor/Planchitas', path: '/admin/packs', Icon: IconBox },

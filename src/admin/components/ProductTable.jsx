@@ -6,6 +6,14 @@ const IconEdit = () => (
     <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
   </svg>
 );
+const IconTrash = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M3 6h18" />
+    <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+    <path d="M10 11v6M14 11v6" />
+  </svg>
+);
 const IconCheck = () => (
   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
     <path d="m5 13 4 4L19 7" />
@@ -26,6 +34,7 @@ export const ProductTable = ({
   onPriceChange,
   onToggleActive,
   onCategoryChange,
+  onDeleteProduct,
 }) => {
   const categories = [
     'animales', 'anime', 'deportes', 'musica', 'peliculas y series', 'GAMER',
@@ -121,9 +130,19 @@ export const ProductTable = ({
                 </button>
               </td>
               <td>
-                <button onClick={() => onEditProduct(product)} className="product-table__btn-edit">
-                  <IconEdit /> Editar
-                </button>
+                <div className="product-table__actions">
+                  <button onClick={() => onEditProduct(product)} className="product-table__btn-edit">
+                    <IconEdit /> Editar
+                  </button>
+                  <button
+                    onClick={() => onDeleteProduct(product)}
+                    className="product-table__btn-delete"
+                    title={`Borrar ${product.name}`}
+                    aria-label={`Borrar ${product.name}`}
+                  >
+                    <IconTrash />
+                  </button>
+                </div>
               </td>
             </tr>
           ))}

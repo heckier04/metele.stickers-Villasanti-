@@ -18,15 +18,16 @@ export const CartProvider = ({ children }) => {
   // 🛒 AGREGAR
   const addItem = (item, qty = 1) => {
     const exists = cart.find(prod => prod.id === item.id);
+    const limite = item.stock ?? Infinity;
 
     if (exists) {
       setCart(cart.map(prod =>
         prod.id === item.id
-          ? { ...prod, quantity: prod.quantity + qty }
+          ? { ...prod, quantity: Math.min(prod.quantity + qty, limite) }
           : prod
       ));
     } else {
-      setCart([...cart, { ...item, quantity: qty }]);
+      setCart([...cart, { ...item, quantity: Math.min(qty, limite) }]);
     }
 
     setIsOpen(true); // 🔥 abre carrito automáticamente
@@ -40,12 +41,17 @@ export const CartProvider = ({ children }) => {
   // 🧹 LIMPIAR
   const clear = () => setCart([]);
 
-  // 🔢 ACTUALIZAR CANTIDAD (+ / -)
+  // 🔢 ACTUALIZAR CANTIDAD (+ / -), respetando el stock disponible del producto
   const updateQuantity = (id, amount) => {
     setCart(cart.map(prod => {
       if (prod.id === id) {
         const newQty = prod.quantity + amount;
-        return newQty <= 0 ? null : { ...prod, quantity: newQty };
+        if (newQty < 1) return prod; // mínimo 1: para sacarlo del carrito está la ✕
+
+        const limite = prod.stock ?? Infinity; // si el producto no tiene stock cargado, no limita
+        if (newQty > limite) return prod; // ya está en el tope, no sube más
+
+        return { ...prod, quantity: newQty };
       }
       return prod;
     }).filter(Boolean));

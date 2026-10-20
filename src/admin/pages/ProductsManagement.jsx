@@ -32,8 +32,16 @@ const IconSearch = () => (
 const PAGE_SIZE = 20;
 
 export const ProductsManagement = () => {
-  const { products, updateProduct, updateStock, updatePrice, toggleProductActive, updateCategory, createProduct } =
-    useAdminProducts();
+  const {
+    products,
+    updateProduct,
+    updateStock,
+    updatePrice,
+    toggleProductActive,
+    updateCategory,
+    createProduct,
+    deleteProduct, // 🆕 hay que agregarla en el hook useAdminProducts
+  } = useAdminProducts();
   const [showForm, setShowForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [filter, setFilter] = useState('todos');
@@ -68,6 +76,21 @@ export const ProductsManagement = () => {
   const handleEditProduct = (product) => {
     setEditingProduct(product);
     setShowForm(true);
+  };
+
+  // 🆕 Borrado individual, con confirmación porque no se puede deshacer
+  const handleDeleteProduct = async (product) => {
+    const confirmado = window.confirm(
+      `¿Seguro que querés borrar "${product.name}"?\n\nEsta acción no se puede deshacer. Si solo querés ocultarlo de la tienda, usá el interruptor de "activo" en vez de borrarlo.`
+    );
+    if (!confirmado) return;
+
+    try {
+      await deleteProduct(product.id);
+    } catch (error) {
+      console.error('Error borrando producto:', error);
+      window.alert('No se pudo borrar el producto. Probá de nuevo.');
+    }
   };
 
   const handleCloseForm = () => {
@@ -141,6 +164,7 @@ export const ProductsManagement = () => {
         onPriceChange={updatePrice}
         onToggleActive={toggleProductActive}
         onCategoryChange={updateCategory}
+        onDeleteProduct={handleDeleteProduct} // 🆕
       />
 
       {totalPages > 1 && (

@@ -66,6 +66,14 @@ export const AdminProvider = ({ children }) => {
     }
   };
 
+  // 🆕 Borrar UN producto. No atrapa el error a propósito: así la pantalla
+  // (ProductsManagement) puede avisarle a quien administra si algo falló.
+  const deleteProduct = async (productId) => {
+    await deleteDoc(doc(db, 'productos', productId));
+    // Lo sacamos de la lista local directamente, sin volver a pedir todos los productos
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+  };
+
   // Cambiar stock (suma o resta)
   const updateStock = async (productId, change) => {
     try {
@@ -326,6 +334,7 @@ export const AdminProvider = ({ children }) => {
     updateCategory,
     fetchProducts,
     createProduct,
+    deleteProduct, // 🆕
     deleteAllData,
     importMockProducts,
 

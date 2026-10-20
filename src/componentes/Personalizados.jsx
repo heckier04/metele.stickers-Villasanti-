@@ -1,7 +1,7 @@
 import "../sass/Personalizados.scss";
 
 // ⚠️ Mismo número que en PriceStripList.jsx — si lo cambiás, actualizalo en los dos lugares
-const WHATSAPP_NUMBER = "5491100000000";
+const WHATSAPP_NUMBER = "5491159122844";
 
 export default function Personalizados() {
   const handleWhatsApp = () => {

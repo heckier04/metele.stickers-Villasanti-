@@ -37,11 +37,11 @@
     font-weight: 500;
 
     &:hover {
-      background: none;              /* 🔹 sin fondo */
-      backdrop-filter: none;         /* 🔹 sin blur */
-      transform: scale(3.1);         /* 🔹 agranda la letra */
-      color: #ffffff;                /* 🔹 tono más claro */
-      font-weight: 600;              /* 🔹 un poco más gruesa */
+      background: none;
+      backdrop-filter: none;
+      transform: scale(1.1);         /* antes 3.1: agrandaba el link tres veces */
+      color: #ffffff;
+      font-weight: 600;
     }
   }
 
@@ -117,10 +117,10 @@
     transition: all 0.3s ease;
 
     &:hover {
-      background: none;              /* 🔹 sin fondo */
-      transform: scale(1.1);         /* 🔹 agranda la letra */
-      color: #ffffff;                /* 🔹 tono más claro */
-      font-weight: 600;              /* 🔹 un poco más gruesa */
+      background: none;
+      transform: scale(1.1);
+      color: #ffffff;
+      font-weight: 600;
     }
   }
 
@@ -179,5 +179,243 @@
     width: 120px;
     height: 120px;
     top: -40px;
+  }
+}
+
+/* ============================================================
+   Celular y tablet: el menú de escritorio se reemplaza por
+   una hamburguesa + panel lateral (los desplegables por hover
+   no funcionan con el dedo).
+   ============================================================ */
+
+// En escritorio estas piezas no existen
+.nav-burger,
+.mobile-menu,
+.mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .nav-container,
+  .nav-container.scrolled {
+    display: flex;
+    justify-content: space-between;   // hamburguesa a la izquierda, carrito a la derecha
+    align-items: center;
+    flex-wrap: nowrap;
+    height: 68px;
+    padding: 0.4rem 0.9rem;
+  }
+
+  .nav-links.left {
+    display: none;
+  }
+
+  .nav-links.right {
+    justify-self: end;
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+
+    .nav-contact {
+      display: none;   // "Contacto" pasa al panel lateral
+    }
+  }
+
+  .nav-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    width: 46px;
+    height: 46px;      // zona táctil cómoda para el dedo
+    padding: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 10px;
+
+    &:active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // El logo sigue centrado y "colgando" de la barra, como en escritorio, pero a escala de celular
+  .logo-link {
+    top: 2px;
+  }
+
+  .logo,
+  .nav-container.scrolled .logo {
+    width: auto;
+    height: 84px;   // antes 52px
+  }
+
+  // ===== Panel lateral =====
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 2999;
+
+    &.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    height: 100dvh;      // evita que la barra del navegador del celular tape el final
+    width: min(86vw, 340px);
+    background: linear-gradient(180deg, #3498db, #2a7ab0);
+    color: #fff;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;  // cerrado: sin foco ni lectura de pantalla
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    z-index: 3000;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.3);
+    text-align: left;
+
+    &.open {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 0.3s ease;
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: none;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        border-radius: 10px;
+
+        &:active {
+          background: rgba(255, 255, 255, 0.2);
+        }
+      }
+    }
+
+    &__list,
+    &__sub {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    &__list {
+      padding: 0.5rem 0 2rem;
+    }
+
+    a,
+    &__toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 50px;                 // zona táctil cómoda
+      padding: 0.75rem 1.25rem;
+      color: #fff;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: inherit;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+
+      &:active {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      svg {
+        flex-shrink: 0;
+        transition: transform 0.25s ease;
+
+        &.rotated {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    a.active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    // Sub-listas tipo acordeón
+    &__sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(0, 0, 0, 0.12);
+
+      &.open {
+        max-height: 2400px;
+      }
+
+      a,
+      .mobile-menu__toggle {
+        padding-left: 2.2rem;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      &--nested {
+        background: rgba(0, 0, 0, 0.12);
+
+        a {
+          padding-left: 3.2rem;
+          font-size: 0.95rem;
+        }
+      }
+    }
+
+    &__toggle--nested {
+      font-weight: 600;
+    }
+  }
+}
+
+// Tablet: más pantalla, barra y logo un poco más grandes
+@media (min-width: 641px) and (max-width: 1024px) {
+  .nav-container,
+  .nav-container.scrolled {
+    height: 80px;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .logo-link {
+    top: 4px;
+  }
+
+  .logo,
+  .nav-container.scrolled .logo {
+    height: 112px;
   }
 }

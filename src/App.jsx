@@ -20,7 +20,6 @@ import {
   ProductsManagement,
   StockControl,
   PromotionsManager,
-  StoreOrganization,
   Profitability,
   SliderManager,
   Orders, // 🔥 NUEVO
@@ -109,7 +108,6 @@ function AppContent() {
             <Route path="stock" element={<StockControl />} />
             <Route path="promos" element={<PromotionsManager />} />
             <Route path="slider" element={<SliderManager />} />
-            <Route path="organizacion" element={<StoreOrganization />} />
             <Route path="rentabilidad" element={<Profitability />} />
             <Route path="pedidos" element={<Orders />} /> {/* 🔥 NUEVO */}
             <Route path="packs" element={<PacksManagement />} /> {/* 🔥 NUEVO */}
