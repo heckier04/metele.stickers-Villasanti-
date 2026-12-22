@@ -11,8 +11,8 @@ const db = admin.firestore();
 const MP_ACCESS_TOKEN = defineSecret("MP_ACCESS_TOKEN");
 const MP_WEBHOOK_SECRET = defineSecret("MP_WEBHOOK_SECRET");
 
-// ⚠️ Reemplazá esto por tu dominio real cuando lo tengas (Vercel, Firebase Hosting, etc.)
-const SITE_URL = "http://localhost:5173";
+// Dominio real de la tienda (sin barra al final).
+const SITE_URL = "https://metelestickers.com";
 
 /**
  * Llamada desde el cliente (Checkout.jsx) después de crear la orden como

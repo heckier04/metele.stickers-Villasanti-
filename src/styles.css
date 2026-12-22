@@ -9,6 +9,16 @@ html, body {
   flex-direction: column;
 }
 
+/* Red de seguridad: si algún elemento se pasa del ancho de la pantalla, se recorta
+   en vez de ensanchar toda la página (en el iPhone eso hace que se corra hacia un lado).
+   Se usa "clip" y no "hidden" porque clip no rompe position: sticky. */
+@supports (overflow: clip) {
+  .app-container {
+    overflow-x: clip;
+  }
+}
+
 .main {
-  flex: 1; 
+  flex: 1;
+  min-width: 0;
 }

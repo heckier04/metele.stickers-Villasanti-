@@ -9,6 +9,11 @@ const WHATSAPP_NUMBER = "5491159122844";
 const INSTAGRAM_USER = "metele.stickers"; // ✏️ cambiá esto por tu usuario real
 const EMAIL = "calcomaniasbuenosaires@gmail.com"; // ✏️ cambiá esto por tu mail real
 
+// Si la imagen de un sticker decorativo no carga, se oculta en vez de mostrar el ícono roto "?"
+const ocultarSiFalla = (e) => {
+  e.currentTarget.style.display = "none";
+};
+
 // Íconos simples en SVG, sin depender de ninguna librería externa
 const IconWhatsApp = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -49,12 +54,18 @@ export default function Contacto() {
   const [formData, setFormData] = useState({ nombre: "", email: "", mensaje: "" });
   const [stickers, setStickers] = useState([]);
  
-  // Traemos algunos productos reales para usar como decoración
+  // Traemos algunos productos reales para usar como decoración.
+  // Se descartan los que todavía apuntan a Cloudinary (esas imágenes ya no existen)
+  // y nos quedamos con 4 que sí cargan.
   useEffect(() => {
     const fetchStickers = async () => {
       try {
-        const snap = await getDocs(query(collection(db, "productos"), limit(6)));
-        setStickers(snap.docs.map((d) => d.data().img).filter(Boolean));
+        const snap = await getDocs(query(collection(db, "productos"), limit(15)));
+        const imagenes = snap.docs
+          .map((d) => d.data().img)
+          .filter((url) => url && !url.includes("cloudinary.com"))
+          .slice(0, 4);
+        setStickers(imagenes);
       } catch (error) {
         console.error("Error cargando stickers decorativos:", error);
       }
@@ -80,11 +91,16 @@ export default function Contacto() {
   return (
     <div className="contacto-page">
       <div className="contacto-page__card">
-        {/* Stickers decorativos, se salen del marco */}
-        {stickers[0] && <img src={getOptimizedImageUrl(stickers[0], 200)} alt="" className="contacto-page__sticker s1" />}
-        {stickers[1] && <img src={getOptimizedImageUrl(stickers[1], 200)} alt="" className="contacto-page__sticker s2" />}
-        {stickers[2] && <img src={getOptimizedImageUrl(stickers[2], 200)} alt="" className="contacto-page__sticker s3" />}
-        {stickers[3] && <img src={getOptimizedImageUrl(stickers[3], 200)} alt="" className="contacto-page__sticker s4" />}
+        {/* Stickers decorativos en las esquinas */}
+        {stickers.map((src, i) => (
+          <img
+            key={src}
+            src={getOptimizedImageUrl(src, 200)}
+            alt=""
+            className={`contacto-page__sticker s${i + 1}`}
+            onError={ocultarSiFalla}
+          />
+        ))}
  
         <h2>Contacto</h2>
         <p className="contacto-page__intro">
@@ -96,17 +112,40 @@ export default function Contacto() {
           <form className="contacto-page__form" onSubmit={handleSubmit}>
             <div className="contacto-page__group">
               <label htmlFor="nombre">Nombre</label>
-              <input id="nombre" name="nombre" type="text" value={formData.nombre} onChange={handleChange} required />
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                autoComplete="name"
+                value={formData.nombre}
+                onChange={handleChange}
+                required
+              />
             </div>
  
             <div className="contacto-page__group">
               <label htmlFor="email">Email (opcional)</label>
-              <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={formData.email}
+                onChange={handleChange}
+              />
             </div>
  
             <div className="contacto-page__group">
               <label htmlFor="mensaje">Mensaje</label>
-              <textarea id="mensaje" name="mensaje" rows={4} value={formData.mensaje} onChange={handleChange} required />
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows={4}
+                value={formData.mensaje}
+                onChange={handleChange}
+                required
+              />
             </div>
  
             <button type="submit" className="contacto-page__submit">
@@ -160,4 +199,3 @@ export default function Contacto() {
     </div>
   );
 }
- 

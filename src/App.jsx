@@ -11,6 +11,7 @@ import Cart from "./componentes/cart";
 import Checkout from "./componentes/Checkout";
 import Footer from "./componentes/Footerfinal";
 import CartDrawer from "./componentes/CartDrawer"; // 🔥 NUEVO
+import PedidoResultado from "./componentes/PedidoResultado";
 import './styles.css';
 
 import {
@@ -90,6 +91,21 @@ function AppContent() {
           <Route path="/especiales" element={<SpecialProducts />} />
           <Route path="/productos" element={<ProductCategories />} />
           <Route path="/contacto" element={<Contacto />} />
+
+          {/* Vueltas de Mercado Pago después de pagar */}
+          <Route
+            path="/pedido-confirmado"
+            element={<PedidoResultado estado="confirmado" />}
+          />
+          <Route
+            path="/pedido-fallido"
+            element={<PedidoResultado estado="fallido" />}
+          />
+          <Route
+            path="/pedido-pendiente"
+            element={<PedidoResultado estado="pendiente" />}
+          />
+
           <Route path="*" element={<NotFound />} />
 
           {/* ADMIN */}

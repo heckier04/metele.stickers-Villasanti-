@@ -1,12 +1,26 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs, query, where, orderBy } from "firebase/firestore";
+import { ShoppingCart, MessageCircle, X } from "lucide-react";
 import { db } from "../../firebase/firebase";
 import { useCart } from "../context/CartContextValue";
 import { getOptimizedImageUrl } from "../utils/cloudinaryHelper";
 import "../sass/PriceStripList.scss";
+import "../sass/PriceStripList.mobile.scss"; // va DESPUÉS del anterior, así sus reglas de celular tienen prioridad
 
 // ⚠️ Reemplazá por tu número real de WhatsApp (formato 549 + código de área + número, sin espacios ni +)
 const WHATSAPP_NUMBER = "5491159122844";
+
+// Cuadro que se muestra si la imagen del pack no existe o no carga (en vez del ícono roto "?")
+const IMG_PLACEHOLDER =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fbf0d9"/><text x="50" y="55" font-size="13" text-anchor="middle" fill="#b7a98a" font-family="sans-serif">Sticker</text></svg>'
+  );
+
+const handleImgError = (e) => {
+  e.currentTarget.onerror = null; // evita un bucle si el placeholder también fallara
+  e.currentTarget.src = IMG_PLACEHOLDER;
+};
 
 // Convierte "$8.000" -> 8000
 const parsePrecio = (str) => Number(String(str).replace(/[^\d]/g, "")) || 0;
@@ -97,7 +111,12 @@ export default function PriceStripList({ tipo }) {
           className="price-strip"
           onClick={() => setSeleccionado(pack)}
         >
-          <img src={getOptimizedImageUrl(pack.img, 220)} alt={pack.name} className="price-strip__img" />
+          <img
+            src={getOptimizedImageUrl(pack.img, 220)}
+            alt={pack.name}
+            className="price-strip__img"
+            onError={handleImgError}
+          />
  
           <div className="price-strip__info">
             <p className="price-strip__cantidad">{pack.cantidad}</p>
@@ -118,7 +137,7 @@ export default function PriceStripList({ tipo }) {
                   className="price-strip__add-cart"
                   onClick={(e) => agregarAlCarrito(pack, e)}
                 >
-                  🛒 Agregar
+                  <ShoppingCart size={16} className="price-strip__icon" /> Agregar
                 </button>
               </div>
             ) : (
@@ -126,7 +145,7 @@ export default function PriceStripList({ tipo }) {
                 className="price-strip__wsp"
                 onClick={(e) => abrirWhatsApp(pack, e)}
               >
-                💬 WSP
+                <MessageCircle size={16} className="price-strip__icon" /> WSP
               </button>
             )}
           </div>
@@ -145,14 +164,16 @@ export default function PriceStripList({ tipo }) {
             <button
               className="price-strip-modal__close"
               onClick={() => setSeleccionado(null)}
+              aria-label="Cerrar"
             >
-              ✕
+              <X size={20} />
             </button>
  
             <img
               src={getOptimizedImageUrl(seleccionado.img, 320)}
               alt={seleccionado.name}
               className="price-strip-modal__img"
+              onError={handleImgError}
             />
  
             <h3>{seleccionado.name}</h3>
@@ -175,7 +196,7 @@ export default function PriceStripList({ tipo }) {
                   className="price-strip-modal__wsp-btn"
                   onClick={(e) => agregarAlCarrito(seleccionado, e)}
                 >
-                  🛒 Agregar al carrito
+                  <ShoppingCart size={18} className="price-strip__icon" /> Agregar al carrito
                 </button>
               </>
             ) : (
@@ -183,7 +204,7 @@ export default function PriceStripList({ tipo }) {
                 className="price-strip-modal__wsp-btn"
                 onClick={(e) => abrirWhatsApp(seleccionado, e)}
               >
-                💬 Consultar por WhatsApp
+                <MessageCircle size={18} className="price-strip__icon" /> Consultar por WhatsApp
               </button>
             )}
           </div>
@@ -192,4 +213,3 @@ export default function PriceStripList({ tipo }) {
     </div>
   );
 }
- 

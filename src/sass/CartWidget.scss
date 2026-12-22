@@ -1,24 +1,46 @@
 .cart-widget {
   position: relative;
-  cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;    // zona táctil cómoda para el dedo
+  min-height: 44px;
+  padding: 0;
+  background: none;   // ahora es un <button>: se le sacan los estilos del navegador
+  border: none;
+  color: #fff;        // mismo blanco que la hamburguesa
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 
   .cart-icon {
-    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
   }
 }
 
 .cart-badge {
   position: absolute;
-  top: -6px;
-  right: -10px;
-  background: red;
-  color: white;
-  font-size: 0.7rem;
-  font-weight: bold;
-  border-radius: 50%;
-  padding: 4px 6px;
-  min-width: 18px;
-  text-align: center;
+  top: 0;
+  right: -2px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #fff;   // separa el globo del ícono y del fondo celeste
+  border-radius: 999px;
+  background: #e53935;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
 }

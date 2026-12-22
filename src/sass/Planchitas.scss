@@ -16,3 +16,19 @@
     margin: 0 0 1.5rem;
   }
 }
+
+// Celular: menos relleno a los costados para que las tarjetas aprovechen el ancho
+@media (max-width: 640px) {
+  .planchitas-page {
+    padding: 1.5rem 0.9rem 2rem;
+
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    &__subtitle {
+      margin-bottom: 1.1rem;
+    }
+  }
+}

@@ -30,6 +30,9 @@ export default function PlanchitasSlider() {
     fetchPlanchitas();
   }, []);
 
+  // Sin productos de esta categoría no se muestra nada (antes quedaba el título "Planchitas" solo, sin contenido)
+  if (items.length === 0) return null;
+
   return (
     <div className="slider-section">
       <h2>Planchitas</h2>

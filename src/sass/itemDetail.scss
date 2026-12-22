@@ -157,5 +157,41 @@
       min-height: 320px;
       border-radius: 18px;
     }
+
+    // Orden en celular: nombre → precio → cantidad y comprar → descripción.
+    // Así el botón queda a la vista sin bajar por todo el texto.
+    .item-detail__info {
+      gap: 0.75rem;
+
+      h1 {
+        order: 1;
+        text-align: center;
+      }
+
+      .item-detail__price {
+        order: 2;
+        justify-content: center;
+        margin: 0;
+      }
+
+      .item-count,
+      .item-detail__actions {
+        order: 3;
+        margin-top: 0.25rem;
+      }
+
+      .item-detail__description {
+        order: 4;
+        text-align: left;   // un párrafo largo centrado cuesta leerlo
+        font-size: 1rem;
+        line-height: 1.5;
+        margin: 0.25rem 0 0;
+      }
+    }
+
+    // El botón "comprar" ocupa todo el ancho
+    .item-count .btn-cash {
+      flex: 1 1 100%;
+    }
   }
 }

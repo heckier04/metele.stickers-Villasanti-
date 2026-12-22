@@ -53,7 +53,7 @@ body {
 /* clamp(mínimo, ideal, máximo): en escritorio queda en 25px / 20px como antes,
    y en el celular baja solo hasta 18px / 16px en vez de ocupar media pantalla */
 .item-detail__info {
-    font-family: 'New Era Casual', cursive;
+    font-family: 'New Era Casual', system-ui, sans-serif;
     font-size: clamp(18px, 4.5vw, 25px);
     font-weight: 1000;
     line-height: 1.6;
@@ -61,7 +61,7 @@ body {
 }
 
 .item-info{
-    font-family: 'New Era Casual', cursive;
+    font-family: 'New Era Casual', system-ui, sans-serif;
     font-size: clamp(16px, 4vw, 20px);
     font-weight: 1000;
     line-height: 1.6;

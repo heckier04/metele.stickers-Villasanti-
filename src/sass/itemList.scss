@@ -40,6 +40,7 @@
   }
 
   .data-list .item-card {
+    min-width: 0;
     padding: 0.6rem 0.6rem 0.75rem;
     gap: 0.4rem;
     border-radius: 12px;
@@ -73,6 +74,8 @@
       font-size: 0.95rem;
       min-height: calc(0.95rem * 1.25 * 2);   // siempre 2 líneas, así todos los botones quedan alineados
       margin-top: 0.2rem;
+      max-width: 100%;
+      overflow-wrap: anywhere;   // una palabra larga (ej. TORNASOLADO) se corta en vez de salirse de la tarjeta
     }
 
     .item-price {

@@ -1,0 +1,147 @@
+// ============================================
+// Tiras de packs (PriceStripList): ajustes de celular
+// Se carga DESPUÉS de PriceStripList.scss y usa selectores más específicos,
+// así le gana sin necesidad de tocar ese archivo.
+// ============================================
+
+// Ícono de los botones (🛒 / 💬 reemplazados por íconos): separación del texto
+.price-strip__icon {
+  flex-shrink: 0;
+  margin-right: 0.4rem;
+  vertical-align: -3px;
+}
+
+@media (max-width: 640px) {
+  .price-strip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  // La tarjeta pasa a dos filas:
+  //   [imagen] [cantidad y descripción]
+  //   [precio .............. botón]
+  .price-strip-list .price-strip {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-areas:
+      "img info"
+      "side side";
+    gap: 0.7rem 0.85rem;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0.85rem;
+    text-align: left;
+  }
+
+  .price-strip-list .price-strip__img {
+    grid-area: img;
+    display: block;
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+  }
+
+  .price-strip-list .price-strip__info {
+    grid-area: info;
+    min-width: 0;
+    width: auto;
+    text-align: left;
+  }
+
+  .price-strip-list .price-strip__cantidad {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .price-strip-list .price-strip__descripcion {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // Precio y botón en su propia fila, uno a cada lado
+  .price-strip-list .price-strip__side {
+    grid-area: side;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    width: 100%;
+    min-width: 0;
+    position: static;   // por si el precio estaba flotando sobre el título
+    transform: none;
+  }
+
+  .price-strip-list .price-strip__precio {
+    position: static;   // esto evita que se pise con el título
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .price-strip-list .price-strip__wsp,
+  .price-strip-list .price-strip__add-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;   // zona táctil cómoda
+    padding: 0.55rem 1rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  // Planchitas: selector de cantidad + botón agregar
+  .price-strip-list .price-strip__cart-controls {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .price-strip-list .price-strip__qty {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .price-strip-list .price-strip__qty button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  // Ventana de detalle del pack: que entre en la pantalla
+  .price-strip-modal {
+    box-sizing: border-box;
+    width: min(92vw, 420px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .price-strip-modal__img {
+    max-width: 100%;
+    height: auto;
+  }
+}

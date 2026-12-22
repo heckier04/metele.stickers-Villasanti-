@@ -1,10 +1,16 @@
 import CartWidget from "./CartWidget";
 import Spinner from './Spinner';
 import { NavLink } from "react-router-dom";
-import { Menu, X, ChevronDown } from 'lucide-react';
+import {
+  Menu, X, ChevronDown, Home, Sparkles, Package, MessageCircle,
+  ShoppingCart, Bookmark, Palette, FolderOpen, ShieldCheck,
+} from 'lucide-react';
 import { useCart } from '../context/CartContextValue';
 import { useState, useEffect } from 'react';
 import '../sass/NavBar.scss';
+
+// Usuario público de Instagram de la tienda (el mismo que usa el footer)
+const INSTAGRAM_USER = 'metele.stickers';
 
 // Los links viven en listas, así el menú de escritorio y el de celular
 // usan los mismos datos y no hay que cambiar dos veces cada vez que agregás una categoría.
@@ -34,11 +40,42 @@ const CATEGORIAS_STICKERS = [
   { to: '/category/disney', label: 'Disney' },
 ];
 
+// Cada uno con su ícono, para el panel de celular
 const OTROS_PRODUCTOS = [
-  { to: '/category/por-mayor', label: 'Por mayor' },
-  { to: '/category/planchitas', label: 'Planchitas' },
-  { to: '/category/personalizados', label: 'Personalizados' },
+  { to: '/category/por-mayor', label: 'Por mayor', Icon: ShoppingCart },
+  { to: '/category/planchitas', label: 'Planchitas', Icon: Bookmark },
+  { to: '/category/personalizados', label: 'Personalizados', Icon: Palette },
 ];
+
+const IconInstagram = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+// Sección desplegable del panel de celular
+const Accordion = ({ id, Icon, label, open, onToggle, children }) => (
+  <li>
+    <button
+      type="button"
+      className="mobile-menu__item"
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls={id}
+    >
+      <span className="mobile-menu__icon"><Icon size={20} strokeWidth={2.2} /></span>
+      <span className="mobile-menu__label">{label}</span>
+      <ChevronDown size={20} className={`mobile-menu__chevron ${open ? 'rotated' : ''}`} />
+    </button>
+    <div id={id} className={`mobile-menu__panel ${open ? 'open' : ''}`}>
+      <div className="mobile-menu__clip">
+        <div className="mobile-menu__panel-content">{children}</div>
+      </div>
+    </div>
+  </li>
+);
 
 const NavBar = () => {
   const { cartQuantity } = useCart();
@@ -151,78 +188,115 @@ const NavBar = () => {
         className={`mobile-overlay ${menuOpen ? 'show' : ''}`}
         onClick={closeMenu}
       />
-      <aside className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+      <aside className={`mobile-menu ${menuOpen ? 'open' : ''}`} aria-label="Menú principal">
         <div className="mobile-menu__header">
-          <span>Menú</span>
-          <button type="button" onClick={closeMenu} aria-label="Cerrar menú">
-            <X size={26} strokeWidth={2.4} />
+          <NavLink to="/" onClick={closeMenu} className="mobile-menu__brand">
+            <img src="/logo-boceto-02.webp" alt="" />
+            <span>Metele Stickers</span>
+          </NavLink>
+          <button type="button" className="mobile-menu__close" onClick={closeMenu} aria-label="Cerrar menú">
+            <X size={22} strokeWidth={2.6} />
           </button>
         </div>
 
-        <ul className="mobile-menu__list">
-          <li>
-            <NavLink to="/" onClick={closeMenu}>Inicio</NavLink>
-          </li>
+        <nav className="mobile-menu__body">
+          <ul className="mobile-menu__list">
+            <li>
+              <NavLink to="/" end onClick={closeMenu} className="mobile-menu__item">
+                <span className="mobile-menu__icon"><Home size={20} strokeWidth={2.2} /></span>
+                <span className="mobile-menu__label">Inicio</span>
+              </NavLink>
+            </li>
 
-          {/* Especiales */}
-          <li>
-            <button
-              type="button"
-              className="mobile-menu__toggle"
-              onClick={() => toggleSection('especiales')}
-              aria-expanded={openSection === 'especiales'}
+            {/* Especiales */}
+            <Accordion
+              id="menu-especiales"
+              Icon={Sparkles}
+              label="Especiales"
+              open={openSection === 'especiales'}
+              onToggle={() => toggleSection('especiales')}
             >
-              Especiales
-              <ChevronDown size={20} className={openSection === 'especiales' ? 'rotated' : ''} />
-            </button>
-            <ul className={`mobile-menu__sub ${openSection === 'especiales' ? 'open' : ''}`}>
-              {ESPECIALES.map(({ to, label }) => (
-                <li key={to}><NavLink to={to} onClick={closeMenu}>{label}</NavLink></li>
-              ))}
-            </ul>
-          </li>
+              <ul className="mobile-menu__chips">
+                {ESPECIALES.map(({ to, label }) => (
+                  <li key={to}>
+                    <NavLink to={to} onClick={closeMenu} className="mobile-menu__chip">{label}</NavLink>
+                  </li>
+                ))}
+              </ul>
+            </Accordion>
 
-          {/* Productos */}
-          <li>
-            <button
-              type="button"
-              className="mobile-menu__toggle"
-              onClick={() => toggleSection('productos')}
-              aria-expanded={openSection === 'productos'}
+            {/* Productos */}
+            <Accordion
+              id="menu-productos"
+              Icon={Package}
+              label="Productos"
+              open={openSection === 'productos'}
+              onToggle={() => toggleSection('productos')}
             >
-              Productos
-              <ChevronDown size={20} className={openSection === 'productos' ? 'rotated' : ''} />
-            </button>
-            <ul className={`mobile-menu__sub ${openSection === 'productos' ? 'open' : ''}`}>
-              {OTROS_PRODUCTOS.map(({ to, label }) => (
-                <li key={to}><NavLink to={to} onClick={closeMenu}>{label}</NavLink></li>
-              ))}
+              <ul className="mobile-menu__links">
+                {OTROS_PRODUCTOS.map(({ to, label, Icon }) => (
+                  <li key={to}>
+                    <NavLink to={to} onClick={closeMenu} className="mobile-menu__sublink">
+                      <Icon size={18} strokeWidth={2.2} />
+                      <span>{label}</span>
+                    </NavLink>
+                  </li>
+                ))}
 
-              {/* Stickers por categoría */}
-              <li>
-                <button
-                  type="button"
-                  className="mobile-menu__toggle mobile-menu__toggle--nested"
-                  onClick={() => setStickersOpen((v) => !v)}
-                  aria-expanded={stickersOpen}
-                >
-                  Stickers por categoría
-                  <ChevronDown size={18} className={stickersOpen ? 'rotated' : ''} />
-                </button>
-                <ul className={`mobile-menu__sub mobile-menu__sub--nested ${stickersOpen ? 'open' : ''}`}>
-                  <li><NavLink to="/categorias" onClick={closeMenu}>Ver todas</NavLink></li>
-                  {CATEGORIAS_STICKERS.map(({ to, label }) => (
-                    <li key={to}><NavLink to={to} onClick={closeMenu}>{label}</NavLink></li>
-                  ))}
-                </ul>
-              </li>
-            </ul>
-          </li>
+                {/* Stickers por categoría: las 17 categorías como botones en dos columnas */}
+                <li>
+                  <button
+                    type="button"
+                    className="mobile-menu__sublink"
+                    onClick={() => setStickersOpen((v) => !v)}
+                    aria-expanded={stickersOpen}
+                    aria-controls="menu-stickers"
+                  >
+                    <FolderOpen size={18} strokeWidth={2.2} />
+                    <span>Stickers por categoría</span>
+                    <ChevronDown size={18} className={`mobile-menu__chevron ${stickersOpen ? 'rotated' : ''}`} />
+                  </button>
+                  <div id="menu-stickers" className={`mobile-menu__panel ${stickersOpen ? 'open' : ''}`}>
+                    <div className="mobile-menu__clip">
+                      <ul className="mobile-menu__chips mobile-menu__chips--spaced">
+                        <li className="mobile-menu__chip-all">
+                          <NavLink to="/categorias" onClick={closeMenu} className="mobile-menu__chip">
+                            Ver todas las categorías
+                          </NavLink>
+                        </li>
+                        {CATEGORIAS_STICKERS.map(({ to, label }) => (
+                          <li key={to}>
+                            <NavLink to={to} onClick={closeMenu} className="mobile-menu__chip">{label}</NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </Accordion>
 
-          <li>
-            <NavLink to="/contacto" onClick={closeMenu}>Contacto</NavLink>
-          </li>
-        </ul>
+            <li>
+              <NavLink to="/contacto" onClick={closeMenu} className="mobile-menu__item">
+                <span className="mobile-menu__icon"><MessageCircle size={20} strokeWidth={2.2} /></span>
+                <span className="mobile-menu__label">Contacto</span>
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="mobile-menu__footer">
+          <a
+            href={`https://instagram.com/${INSTAGRAM_USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconInstagram /> @{INSTAGRAM_USER}
+          </a>
+          <p>
+            <ShieldCheck size={16} strokeWidth={2.2} /> Pagos seguros con Mercado Pago
+          </p>
+        </div>
       </aside>
     </>
   );
