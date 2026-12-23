@@ -1,27 +1,42 @@
-/* Los archivos de public/ se sirven desde la raíz del sitio: /fonts/..., no /public/fonts/... */
-/* font-display: swap muestra el texto enseguida con una letra de respaldo mientras la fuente carga */
+/* Fuentes propias. Los archivos están en public/fonts y se sirven desde /fonts/...
+   font-display: swap muestra el texto enseguida con una letra de respaldo mientras la fuente carga */
 @font-face {
-  font-family: 'Heyam';
-  src: url('/fonts/Heyam.ttf') format('truetype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'New Bread';
-  src: url('/fonts/NewBread.ttf') format('truetype');
+  font-family: 'Vanilla Caramel';
+  src: url('/fonts/VanillaCaramel.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'New Era Casual';
-  src: url('/fonts/NewEraCasual.ttf') format('truetype');
+  src: url('/fonts/NewEraCasual-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Vanilla Caramel';
-  src: url('/fonts/VanillaCaramel.ttf') format('truetype');
+  font-family: 'New Era Casual';
+  src: url('/fonts/NewEraCasual-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Super Waffles';
+  src: url('/fonts/SuperWaffles.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Para cambiar la letra de todo el sitio basta con editar estas dos variables */
+:root {
+  --fuente-principal: 'Vanilla Caramel', 'New Era Casual', system-ui, sans-serif;
+  --fuente-texto: 'New Era Casual', system-ui, sans-serif;
+  --fuente-links: 'Super Waffles', 'Vanilla Caramel', system-ui, sans-serif;
 }
 
 html {
@@ -31,18 +46,27 @@ html {
 }
 
 body {
-  font-family: 'New Bread', 'Vanilla Caramel', system-ui, sans-serif;
-  letter-spacing: 0.08em;
+  font-family: var(--fuente-principal);
+  /* Vanilla Caramel tiene un solo peso: sin esto el navegador "inventa" una negrita borrosa */
+  font-synthesis: none;
+  letter-spacing: 0.04em;
   margin: 0;
   padding: 0;
-  font-size: 15px;
-  font-size-adjust: 0.6;
+  font-size: 16px;
   color: #222;
   text-align: center;
 }
 
+/* Los botones y campos de formulario no heredan la fuente solos */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 .special-m {
-    font-family: 'Heyam', sans-serif;
+    font-family: var(--fuente-principal);
 }
 
 .traditional-numbers {
@@ -53,17 +77,17 @@ body {
 /* clamp(mínimo, ideal, máximo): en escritorio queda en 25px / 20px como antes,
    y en el celular baja solo hasta 18px / 16px en vez de ocupar media pantalla */
 .item-detail__info {
-    font-family: 'New Era Casual', system-ui, sans-serif;
+    font-family: var(--fuente-texto);
     font-size: clamp(18px, 4.5vw, 25px);
-    font-weight: 1000;
+    font-weight: 700;
     line-height: 1.6;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 .item-info{
-    font-family: 'New Era Casual', system-ui, sans-serif;
+    font-family: var(--fuente-texto);
     font-size: clamp(16px, 4vw, 20px);
-    font-weight: 1000;
+    font-weight: 700;
     line-height: 1.6;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
   }
