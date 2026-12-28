@@ -93,7 +93,7 @@ const Checkout = () => {
         // Flujo transferencia: redirige a WhatsApp con el ID de orden
         // para que el comprador mande el comprobante.
         const mensaje = encodeURIComponent(
-          `Hola! Ya transferí el pedido #${orderRef.id} por un total de $${orderData.total}. Te paso el comprobante.`
+          `¡Hola! Ya transferí el pedido #${orderRef.id} por un total de $${orderData.total}. Te paso el comprobante.`
         );
         window.open(`https://wa.me/TUNUMERO?text=${mensaje}`, "_blank");
       }

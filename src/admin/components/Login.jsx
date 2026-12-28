@@ -20,7 +20,7 @@ export default function Login({ onLoginSuccess }) {
       setPassword('');
       if (onLoginSuccess) onLoginSuccess();
     } catch (err) {
-      setError(err.message || 'Error al iniciar sesión. Verifica email y contraseña.');
+      setError(err.message || 'Error al iniciar sesión. Verificá el correo y la contraseña.');
     } finally {
       setLoading(false);
     }

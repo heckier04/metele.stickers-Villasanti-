@@ -72,7 +72,7 @@ CARPETA: src/admin/
 │
 ├── 🧩 components/
 │   ├── ProductTable.jsx
-│   │   └─ Tabla editablecon precio, stock, categoría
+│   │   └─ Tabla editable con precio, stock y categoría
 │   │
 │   ├── ProductForm.jsx
 │   │   └─ Modal para crear/editar productos

@@ -8,7 +8,7 @@ const SubCategories = ({ title, categories }) => {
     <div className="sub-categories">
       <div className="sub-categories__header">
         <h1>{title}</h1>
-        <p>Explora nuestras categorías disponibles</p>
+        <p>Explorá nuestras categorías disponibles</p>
       </div>
 
       <div className="sub-categories__grid">

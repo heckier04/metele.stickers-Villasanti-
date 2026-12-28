@@ -16,9 +16,9 @@ const ProductCategories = () => {
       <div className="product-categories__header">
         <h1>
           <Store size={32} strokeWidth={2.2} className="product-categories__header-icon" />
-          Explora Nuestros Productos
+          Explorá nuestros productos
         </h1>
-        <p>Encuentra tus stickers favoritos por categorías</p>
+        <p>Encontrá tus stickers favoritos por categoría</p>
       </div>
 
       <div className="product-categories__grid">

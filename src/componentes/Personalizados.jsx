@@ -6,7 +6,7 @@ const WHATSAPP_NUMBER = "5491159122844";
 export default function Personalizados() {
   const handleWhatsApp = () => {
     const mensaje = encodeURIComponent(
-      "Hola! Quiero hacer un pedido personalizado de stickers. ¿Me contás cómo es el proceso?"
+      "¡Hola! Quiero hacer un pedido personalizado de stickers. ¿Me contás cómo es el proceso?"
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, "_blank");
   };

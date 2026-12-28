@@ -8,12 +8,12 @@ const WHATSAPP_NUMBER = "5491159122844";
 // Instagram: solo el usuario, sin @
 const INSTAGRAM_USER = "metele.stickers";
 
-const WHATSAPP_MESSAGE = "Hola! Quiero saber mas sobre los stickers";
+const WHATSAPP_MESSAGE = "¡Hola! Quiero saber más sobre los stickers";
 
 // Mensaje que se arma solo cuando alguien toca el botón de arrepentimiento.
 // La persona completa sus datos y lo envía por WhatsApp.
 const ARREPENTIMIENTO_MESSAGE =
-  "Hola! Quiero ejercer mi derecho de arrepentimiento sobre mi compra.\n\n" +
+  "¡Hola! Quiero ejercer mi derecho de arrepentimiento sobre mi compra.\n\n" +
   "Nombre y apellido: \n" +
   "Número de pedido o de pago de Mercado Pago: \n" +
   "Producto: \n" +

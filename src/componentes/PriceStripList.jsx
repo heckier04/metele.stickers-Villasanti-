@@ -90,7 +90,7 @@ export default function PriceStripList({ tipo }) {
   const abrirWhatsApp = (pack, e) => {
     e.stopPropagation();
     const mensaje = encodeURIComponent(
-      `Hola! Me interesa el "${pack.name}" (${pack.precio}). ¿Me pasás más info?`
+      `¡Hola! Me interesa el "${pack.name}" (${pack.precio}). ¿Me pasás más info?`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`, "_blank");
   };

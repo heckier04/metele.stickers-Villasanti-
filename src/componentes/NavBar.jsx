@@ -17,7 +17,7 @@ const INSTAGRAM_USER = 'metele.stickers';
 // El ícono solo se usa en el menú de escritorio.
 const ESPECIALES = [
   { to: '/category/tornasolados', label: 'Tornasolados', Icon: Sparkles },
-  { to: '/category/mas-vendidos', label: 'Más Vendidos', Icon: Flame },
+  { to: '/category/mas-vendidos', label: 'Más vendidos', Icon: Flame },
   { to: '/category/unicos', label: 'Únicos', Icon: Gem },
 ];
 
@@ -31,7 +31,7 @@ const CATEGORIAS_STICKERS = [
   { to: '/category/animados', label: 'Animados' },
   { to: '/category/harry potter', label: 'Harry Potter' },
   { to: '/category/argentina', label: 'Argentina' },
-  { to: '/category/futbol', label: 'Futbol' },
+  { to: '/category/futbol', label: 'Fútbol' },
   { to: '/category/coronados-gloria', label: 'Coronados de Gloria' },
   { to: '/category/aesthetic', label: 'Aesthetic' },
   { to: '/category/musica-nacional', label: 'Música Nacional' },

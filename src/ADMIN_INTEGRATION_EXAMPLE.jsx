@@ -70,5 +70,5 @@ export default AppWithAdmin;
  *    - Solo usuarios admin deben poder acceder
  *    - Usa Firebase Rules o middleware de autenticación
  * 
- * 4. Verifica que Firebase esté configurado correctamente
+ * 4. Verificá que Firebase esté configurado correctamente
  */

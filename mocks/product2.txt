@@ -1,6 +1,6 @@
 {
     name: 'Ruta 40',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 11,
     category: 'argentina',
@@ -13,7 +13,7 @@
   },
   {
     name: 'Argentina',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -26,7 +26,7 @@
   },
   {
     name: 'Bandera Argentina',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 9,
     category: 'argentina',
@@ -39,7 +39,7 @@
   },
   {
     name: 'Silueta Argentina',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 10,
     category: 'argentina',
@@ -52,7 +52,7 @@
   },
   {
     name: 'Estampita Argentina',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -65,7 +65,7 @@
   },
   {
     name: 'Buenos Aires',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -78,7 +78,7 @@
   },
   {
     name: 'Patoruzito',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -91,7 +91,7 @@
   },
   {
     name: 'Argentina Tango',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'argentina',
@@ -104,7 +104,7 @@
   },
   {
     name: 'Postal Obelisco',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -117,7 +117,7 @@
   },
   {
     name: '1 de espada',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -130,7 +130,7 @@
   },
   {
     name: 'Caminito',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -143,7 +143,7 @@
   },
   {
     name: 'Buenos Aires Obelisco',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 8,
     category: 'argentina',
@@ -156,7 +156,7 @@
   },
   {
     name: 'Sol de Mayo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 7,
     category: 'argentina',
@@ -169,7 +169,7 @@
   },
   {
     name: 'Amargos como tu vida',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 6,
     category: 'argentina',
@@ -182,7 +182,7 @@
   },
   {
     name: 'Mate',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 9,
     category: 'argentina',
@@ -195,7 +195,7 @@
   },
   {
     name: 'Calmate y tomate un mate',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'argentina',
@@ -208,7 +208,7 @@
   },
   {
     name: 'Scorpion tomando mate',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'argentina',
@@ -221,7 +221,7 @@
   },
   {
     name: 'Medialuna',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -234,7 +234,7 @@
   },
   {
     name: 'Churros',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -247,7 +247,7 @@
   },
   {
     name: 'Cartas truco',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -260,7 +260,7 @@
   },
   {
     name: 'Fernet Branca',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -273,7 +273,7 @@
   },
   {
     name: 'Botella Fernet',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'argentina',
@@ -286,7 +286,7 @@
   },
   {
     name: 'Don satur',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -299,7 +299,7 @@
   },
   {
     name: 'Ricardo Fort',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 7,
     category: 'argentina',
@@ -312,7 +312,7 @@
   },
   {
     name: 'Miameee',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -325,7 +325,7 @@
   },
   {
     name: 'Basta Chicos',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'argentina',
@@ -338,7 +338,7 @@
   },
   {
     name: 'Nadie se salva solo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -351,7 +351,7 @@
   },
   {
     name: 'Leo Matioli',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -364,7 +364,7 @@
   },
   {
     name: 'Estampita Colapinto',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -377,7 +377,7 @@
   },
   {
     name: 'Franco Colapinto',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -390,7 +390,7 @@
   },
   {
     name: 'Imagen Colapinto 43',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'argentina',
@@ -403,7 +403,7 @@
   },
   {
     name: 'Cola-chiquito',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -416,7 +416,7 @@
   },
   {
     name: 'Auto Colapinto',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'argentina',
@@ -429,7 +429,7 @@
   },
   {
     name: 'COL 43',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'argentina',
@@ -442,7 +442,7 @@
   },
   {
     name: 'Escudo River',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 10,
     category: 'futbol',
@@ -455,7 +455,7 @@
   },
   {
     name: 'Aureolas River',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'futbol',
@@ -468,7 +468,7 @@
   },
   {
     name: 'Julián Araña',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -481,7 +481,7 @@
   },
   {
     name: 'León River',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'futbol',
@@ -494,7 +494,7 @@
   },
   {
     name: 'Bandera River',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'futbol',
@@ -507,7 +507,7 @@
   },
   {
     name: 'Monumental',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'futbol',
@@ -520,7 +520,7 @@
   },
   {
     name: 'Escudo Boca',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 10,
     category: 'futbol',
@@ -533,7 +533,7 @@
   },
   {
     name: 'DOCE',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'futbol',
@@ -546,7 +546,7 @@
   },
   {
     name: 'BOCA JUNIORS',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -559,7 +559,7 @@
   },
   {
     name: 'SRES SOY DE BOCA',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -572,7 +572,7 @@
   },
   {
     name: 'Bombonera',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'futbol',
@@ -585,7 +585,7 @@
   },
   {
     name: 'Maradona Boca',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -598,7 +598,7 @@
   },
   {
     name: 'Paredes',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'futbol',
@@ -611,7 +611,7 @@
   },
   {
     name: 'Escudo San Lorenzo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'futbol',
@@ -624,7 +624,7 @@
   },
   {
     name: 'Escudo Racing',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -637,7 +637,7 @@
   },
   {
     name: 'Escudo Barcelona',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -650,7 +650,7 @@
   },
   {
     name: 'Escudo Real Madrid',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'futbol',
@@ -663,7 +663,7 @@
   },
   {
     name: 'Osito cariñosito azul',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -676,7 +676,7 @@
   },
   {
     name: 'Osito cariñosito Rosa',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -689,7 +689,7 @@
   },
   {
     name: 'Osito cariñosito Naranja',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -702,7 +702,7 @@
   },
   {
     name: 'Osito cariñosito Amarillo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -715,7 +715,7 @@
   },
   {
     name: 'Osito cariñosito Celeste',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -728,7 +728,7 @@
   },
   {
     name: 'Buenas Vibras',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'aesthetic',
@@ -741,7 +741,7 @@
   },
   {
     name: 'La buena vibra se contagia',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'aesthetic',
@@ -754,7 +754,7 @@
   },
   {
     name: 'Camara Sony',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'aesthetic',
@@ -767,7 +767,7 @@
   },
   {
     name: 'Reloj derretido',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -780,7 +780,7 @@
   },
   {
     name: 'Atardecer',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -793,7 +793,7 @@
   },
   {
     name: 'Logo Coca-Cola',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -806,7 +806,7 @@
   },
   {
     name: 'Botellas Coca-Cola',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'aesthetic',
@@ -819,7 +819,7 @@
   },
   {
     name: 'Televisión',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -832,7 +832,7 @@
   },
   {
     name: 'Parental Advisory',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'aesthetic',
@@ -845,7 +845,7 @@
   },
   {
     name: 'Gato con lentes',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'aesthetic',
@@ -858,7 +858,7 @@
   },
   {
     name: 'Gato durmiendo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'aesthetic',
@@ -871,7 +871,7 @@
   },
   {
     name: 'Sifón de Soda',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'aesthetic',
@@ -884,7 +884,7 @@
   },
   {
     name: 'La noche estrellada',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -897,7 +897,7 @@
   },
   {
     name: 'Anti Social Social Club',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -910,7 +910,7 @@
   },
   {
     name: 'Me chupa un huevo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -923,7 +923,7 @@
   },
   {
     name: 'El decorado se calla',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'aesthetic',
@@ -936,7 +936,7 @@
   },
   {
     name: 'Vuelta al mundo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'aesthetic',
@@ -949,7 +949,7 @@
   },
   {
     name: 'Bola Disco',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -962,7 +962,7 @@
   },
   {
     name: 'Snoopy',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -975,7 +975,7 @@
   },
   {
     name: 'Snoopy F1',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'aesthetic',
@@ -988,7 +988,7 @@
   },
   {
     name: 'Flores rosas',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 7,
     category: 'aesthetic',
@@ -1001,7 +1001,7 @@
   },
   {
     name: 'Jarro de flores',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'aesthetic',
@@ -1014,7 +1014,7 @@
   },
   {
     name: 'Poster Volver al futuro',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1027,7 +1027,7 @@
   },
   {
     name: 'Poster Scooby Doo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1040,7 +1040,7 @@
   },
   {
     name: 'Poster Joker',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'peliculas y series',
@@ -1053,7 +1053,7 @@
   },
   {
     name: 'Poster La La Land',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'peliculas y series',
@@ -1066,7 +1066,7 @@
   },
   {
     name: 'Poster Spiderman',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1079,7 +1079,7 @@
   },
   {
     name: 'Poster Mandalorian',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1092,7 +1092,7 @@
   },
   {
     name: 'Ventalan Mamma Mia',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'peliculas y series',
@@ -1105,7 +1105,7 @@
   },
   {
     name: 'Peaky Blinders',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',
@@ -1118,7 +1118,7 @@
   },
   {
     name: 'Stranger Things',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 7,
     category: 'peliculas y series',
@@ -1131,7 +1131,7 @@
   },
   {
     name: 'Hellfire Club',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',
@@ -1144,7 +1144,7 @@
   },
   {
     name: 'Demogorgon',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 6,
     category: 'peliculas y series',
@@ -1157,7 +1157,7 @@
   },
   {
     name: 'Game of thrones Dragones',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1170,7 +1170,7 @@
   },
   {
     name: 'Game of thrones Lobo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1183,7 +1183,7 @@
   },
   {
     name: 'Ruta 66',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1196,7 +1196,7 @@
   },
   {
     name: 'HIMYM',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1209,7 +1209,7 @@
   },
   {
     name: 'Paraguas Amarillo',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1222,7 +1222,7 @@
   },
   {
     name: 'Trompeta Azul',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 1,
     category: 'peliculas y series',
@@ -1235,7 +1235,7 @@
   },
   {
     name: 'Cuadro Friends',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1248,7 +1248,7 @@
   },
   {
     name: 'Vestido de novia',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1261,7 +1261,7 @@
   },
   {
     name: 'Chandler y Joey',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1274,7 +1274,7 @@
   },
   {
     name: 'Central Perk',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1287,7 +1287,7 @@
   },
   {
     name: 'That´s what she said',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1300,7 +1300,7 @@
   },
   {
     name: 'The office',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1313,7 +1313,7 @@
   },
   {
     name: 'Michael Scot',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1326,7 +1326,7 @@
   },
   {
     name: 'Luz, camara y acción',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 6,
     category: 'peliculas y series',
@@ -1339,7 +1339,7 @@
   },
   {
     name: 'Mi pobre angelito',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',
@@ -1352,7 +1352,7 @@
   },
   {
     name: 'Quentin Tarantino',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1365,7 +1365,7 @@
   },
   {
     name: 'Club de la Pelea',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 2,
     category: 'peliculas y series',
@@ -1378,7 +1378,7 @@
   },
   {
     name: 'Placa de Cine',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1391,7 +1391,7 @@
   },
   {
     name: 'Wonka',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1404,7 +1404,7 @@
   },
   {
     name: 'Caza Fantasmas',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 7,
     category: 'peliculas y series',
@@ -1417,7 +1417,7 @@
   },
   {
     name: 'It',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1430,7 +1430,7 @@
   },
   {
     name: 'Starwars',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',
@@ -1443,7 +1443,7 @@
   },
   {
     name: 'Villanos Terror',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 6,
     category: 'peliculas y series',
@@ -1456,7 +1456,7 @@
   },
   {
     name: 'South Park',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',
@@ -1469,7 +1469,7 @@
   },
   {
     name: 'Popcorn',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1482,7 +1482,7 @@
   },
   {
     name: 'Volver al Futuro',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 4,
     category: 'peliculas y series',
@@ -1495,7 +1495,7 @@
   },
   {
     name: 'Auto Volver al Futuro',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1508,7 +1508,7 @@
   },
   {
     name: 'Auto Rapidos y furiosos',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 3,
     category: 'peliculas y series',
@@ -1521,7 +1521,7 @@
   },
   {
     name: 'Baby Yoda',
-    description: 'Ponele onda a tus cosas con stickers de vinilo blanco! Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares, agendas.',
+    description: 'Ponele onda a tus cosas con stickers de vinilo blanco. ¡Son resistentes, fáciles de aplicar y el detalle perfecto para notebooks, celulares y agendas!',
     price: 500,
     stock: 5,
     category: 'peliculas y series',

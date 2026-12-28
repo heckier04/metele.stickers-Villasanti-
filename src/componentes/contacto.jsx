@@ -80,7 +80,7 @@ export default function Contacto() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const partes = [
-      `Hola! Soy ${formData.nombre}.`,
+      `¡Hola! Soy ${formData.nombre}.`,
       formData.email ? `Mi email es ${formData.email}.` : null,
       formData.mensaje,
     ].filter(Boolean);
