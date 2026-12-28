@@ -1,16 +1,23 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ShieldCheck } from "lucide-react";
+import { MessageCircle, ShieldCheck, Mail, Undo2 } from "lucide-react";
 import "../sass/Footer.scss";
 
-// ⚠️ COMPLETÁ ESTOS DOS DATOS ANTES DE PUBLICAR
 // WhatsApp: código de país + 9 + código de área + número, todo junto, sin +, espacios ni guiones.
-// Ejemplo para Buenos Aires: 5491123456789
 const WHATSAPP_NUMBER = "5491159122844";
-// Instagram: solo el usuario, sin @ (lo vi en tu fondo como @metele.stickers, confirmalo)
+// Instagram: solo el usuario, sin @
 const INSTAGRAM_USER = "metele.stickers";
 
 const WHATSAPP_MESSAGE = "Hola! Quiero saber mas sobre los stickers";
+
+// Mensaje que se arma solo cuando alguien toca el botón de arrepentimiento.
+// La persona completa sus datos y lo envía por WhatsApp.
+const ARREPENTIMIENTO_MESSAGE =
+  "Hola! Quiero ejercer mi derecho de arrepentimiento sobre mi compra.\n\n" +
+  "Nombre y apellido: \n" +
+  "Número de pedido o de pago de Mercado Pago: \n" +
+  "Producto: \n" +
+  "Fecha de la compra: ";
 
 
 const IconInstagram = () => (
@@ -78,7 +85,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <Link to="/contacto" className="footer__contact-link footer__contact-link--plain">
+                <Link to="/contacto" className="footer__contact-link">
+                  <Mail size={20} strokeWidth={1.8} />
                   Formulario de contacto
                 </Link>
               </li>
@@ -87,6 +95,17 @@ const Footer = () => {
         </div>
 
         <div className="footer__bottom">
+          {/* Botón de arrepentimiento: abre WhatsApp con el mensaje ya escrito */}
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ARREPENTIMIENTO_MESSAGE)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__regret"
+          >
+            <Undo2 size={18} strokeWidth={2.2} />
+            Botón de arrepentimiento
+          </a>
+
           <p className="footer__copyright">
             © {new Date().getFullYear()} MeteleStickers. Todos los derechos reservados.
           </p>

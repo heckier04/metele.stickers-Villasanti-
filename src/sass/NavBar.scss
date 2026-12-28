@@ -44,122 +44,236 @@
       color: #ffffff;
       font-weight: 600;
     }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
   }
 
+  /* Flechita de los links que despliegan un menú (hecha con CSS, sin caracteres raros) */
+  .dropdown > .nav-link::after {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: 0.55rem;
+    margin-top: -0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.85;
+    transition: transform 0.25s ease;
+  }
 
-  /* Primer nivel vertical */
-  > .dropdown > .dropdown-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+  .dropdown.is-open > .nav-link::after {
+    transform: rotate(225deg);
+  }
+
+  /* ===== Primer nivel: tarjeta blanca debajo del link ===== */
+  .dropdown-menu {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0.6rem;
     position: absolute;
     top: 100%;
     left: 0;
-    background: rgba(52,152,219,0.95);
-    padding: 0.5rem;
-    border-radius: 8px;
-    min-width: 150px;
+    min-width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    background: #fff;
+    border: 1px solid rgba(52, 152, 219, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(20, 35, 50, 0.3);
     z-index: 2000;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-  }
+    text-align: left;
 
-  > .dropdown:hover > .dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
+    // Cerrado: invisible y sin foco
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 
-  /* Segundo nivel como mega menú ancho al lado */
-  .dropdown-menu .dropdown > .dropdown-menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
-  max-width: 60vw;       /* límite de ancho */
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  position: absolute; 
-  top: -10px;                /* 🔹 Alineado con el primer menú */
-  left: 110%;            /* 🔹 Al lado derecho del primer dropdown */
-  transform: translateY(10px); /* 🔹 Solo desplazamiento vertical */
-  background: rgba(52,152,219,0.95);
-  padding: 1rem;
-  border-radius: 8px;
-  z-index: 2000;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-    list-style: none;
-    &::before,
-    &::after {
-      content: none !important;
-      display: none !important;
+    // Puente invisible entre el link y la tarjeta, para que el menú no se cierre
+    // cuando el mouse cruza el espacio que hay en el medio
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -0.5rem;
+      height: 0.5rem;
     }
   }
 
-  .dropdown-menu .dropdown:hover > .dropdown-menu {
+  .dropdown.is-open > .dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .dropdown-menu li {
-    margin: 0;
-    position: relative;
-  }
-
-  .dropdown-menu a {
-    color: #fff;
-    text-decoration: none;
-    padding: 0.4rem 0.6rem;
+  /* ===== Cada opción de los menús ===== */
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    color: #2c3e50;
     font-family: var(--fuente-links);
-    border-radius: 5px;
-    transition: all 0.3s ease;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
 
-    &:hover {
-      background: none;
-      transform: scale(1.1);
-      color: #ffffff;
-      font-weight: 600;
+    > svg {
+      flex-shrink: 0;
+      color: #3498db;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(52, 152, 219, 0.12);
+      color: #1f6fa8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #3498db;
+      outline-offset: -2px;
+    }
+
+    // La página donde estás parado
+    &.active {
+      background: rgba(52, 152, 219, 0.18);
+      color: #1f6fa8;
+    }
+
+    // "Stickers" abre otro panel hacia la derecha: flechita que lo indica
+    &.has-sub {
+      padding-right: 1rem;
+
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        width: 0.4rem;
+        height: 0.4rem;
+        margin-left: auto;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+        opacity: 0.6;
+      }
     }
   }
 
-  /* Flechita automática */
-  .dropdown > .nav-link::after {
-    content: "▸";
-    margin-left: 0.4rem;
-    font-size: 0.8rem;
-    opacity: 0.7;
-    transition: transform 0.3s ease;
-  }
+  /* ===== Segundo nivel: panel grande de categorías, al lado de "Stickers" ===== */
+  .mega-menu {
+    position: absolute;
+    top: -0.6rem;                    // misma altura que el borde de arriba del primer panel
+    left: calc(100% + 0.75rem);
+    width: clamp(380px, calc(100vw - 560px), 700px);
+    box-sizing: border-box;
+    padding: 0.9rem;
+    background: #fff;
+    border: 1px solid rgba(52, 152, 219, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(20, 35, 50, 0.3);
+    z-index: 2000;
 
-  .dropdown:hover > .nav-link::after {
-    transform: rotate(90deg);
-  }
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 
-  .hamburger-icon {
-    margin-left: 0.5rem;
-    font-size: 0.8rem;
-    opacity: 0.7;
-  }
-
-  .products-menu {
-    min-width: 500px !important;
-    padding: 1rem !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    gap: 2rem !important;
-
-    .dropdown-menu {
-      min-width: 200px !important;
-      position: static !important;
-      box-shadow: none !important;
-      border: none !important;
-      background: transparent !important;
-      padding: 0 !important;
+    // Puente invisible hacia el primer panel
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -0.75rem;
+      width: 0.75rem;
     }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px dotted rgba(52, 152, 219, 0.35);
+    }
+
+    &__title {
+      flex: 1;
+      min-width: 0;
+      font-size: 1.15rem;
+      color: #2c3e50;
+    }
+
+    &__all {
+      flex-shrink: 0;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: #3498db;
+      color: #fff;
+      font-family: var(--fuente-links);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: #1f6fa8;
+        color: #fff;
+      }
+    }
+
+    &__close {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(52, 152, 219, 0.12);
+      color: #2c3e50;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: #3498db;
+        color: #fff;
+      }
+    }
+
+    // Categorías en columnas parejas, alineadas a la izquierda
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.15rem 0.5rem;
+
+      .dropdown-item {
+        white-space: normal;   // los nombres largos pasan a la línea de abajo
+      }
+    }
+  }
+
+  .sub-dropdown.is-open > .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 }
 
@@ -181,6 +295,15 @@
     width: 120px;
     height: 120px;
     top: -40px;
+  }
+}
+
+// Si la persona pidió menos movimiento en su sistema, se apagan las animaciones de los menús
+@media (prefers-reduced-motion: reduce) {
+  .nav-links .dropdown-menu,
+  .nav-links .mega-menu,
+  .nav-links .dropdown > .nav-link::after {
+    transition: none;
   }
 }
 

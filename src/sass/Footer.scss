@@ -1,10 +1,27 @@
 .footer {
-  background: linear-gradient(180deg, #2c3e50 0%, #1f2d3a 100%);
+  position: relative;
+  // El brillo celeste es chico y queda abajo a la derecha: el color de arriba es liso (#2c3e50)
+  // para que la onda de ::before empalme sin costura
+  background:
+    radial-gradient(circle 320px at 92% 100%, rgba(93, 173, 226, 0.2), transparent 100%),
+    linear-gradient(180deg, #2c3e50 0%, #1b2836 100%);
   color: #e8eef4;
-  padding: 3rem 1.5rem 1.5rem;
-  font-family: inherit; // usa la tipografía del resto del sitio
-  border-top: 4px solid #3498db;
+  padding: 3.5rem 1.5rem 1.5rem;
+  font-family: var(--fuente-links); // usa la tipografía de los links del sitio
+  text-align: left;   // el body centra todo el texto; en el footer va alineado a la izquierda
   overflow-x: clip;   // si algo se pasa de ancho, se recorta en vez de ensanchar toda la página
+
+  // Borde superior ondulado, como el contorno de un sticker
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -39px;
+    height: 40px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath fill='%232c3e50' d='M0 24C240 0 480 48 720 24S1200 0 1440 24V40H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  }
 
   &__container {
     max-width: 1200px;
@@ -21,17 +38,20 @@
   // ===== Marca =====
   &__logo {
     margin: 0 0 0.75rem 0;
-    font-size: 1.6rem;
+    font-size: 2rem;
+    line-height: 1.1;
     color: #fff;
     letter-spacing: 0.5px;
+    // Sombra corrida y sin desenfoque: parece un sticker apoyado sobre el fondo
+    text-shadow: 0 3px 0 rgba(52, 152, 219, 0.7);
   }
 
   &__tagline {
-    margin: 0 0 1rem 0;
+    margin: 0 0 1.1rem 0;
     max-width: 34ch;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
-    color: #b6c4d1;
+    color: #c3d0dc;
   }
 
   &__secure {
@@ -39,22 +59,33 @@
     align-items: center;
     gap: 0.45rem;
     margin: 0;
-    padding: 0.4rem 0.8rem;
+    padding: 0.4rem 0.9rem;
     border-radius: 999px;
+    border: 1px solid rgba(143, 205, 245, 0.35);
     background: rgba(52, 152, 219, 0.15);
-    color: #8fcdf5;
-    font-size: 0.82rem;
-    font-weight: 600;
+    color: #9fd6f7;
+    font-size: 0.85rem;
   }
 
   // ===== Columnas de links =====
   &__col {
     h4 {
-      margin: 0 0 1rem 0;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
+      margin: 0 0 1.1rem 0;
+      font-size: 1.15rem;
+      font-weight: 400;       // la fuente tiene un solo peso
+      letter-spacing: 0.5px;
       color: #fff;
+
+      // Rayita de color debajo del título
+      &::after {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 4px;
+        margin-top: 0.45rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #3498db, #87ceeb);
+      }
     }
 
     ul {
@@ -67,17 +98,26 @@
     }
 
     a {
-      color: #b6c4d1;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s ease, transform 0.2s ease;
       display: inline-block;
-      overflow-wrap: anywhere;   // un texto largo (ej. @usuario) se corta en vez de ensanchar la columna
       min-width: 0;
+      overflow-wrap: anywhere;   // un texto largo (ej. @usuario) se corta en vez de ensanchar la columna
+      color: #c3d0dc;
+      text-decoration: none;
+      font-size: 1rem;
+      // Subrayado que crece de izquierda a derecha al pasar el mouse
+      background: linear-gradient(#87ceeb, #87ceeb) 0 100% / 0 2px no-repeat;
+      transition: color 0.2s ease, background-size 0.25s ease;
 
-      &:hover {
-        color: #5dade2;
-        transform: translateX(3px);
+      &:hover,
+      &:focus-visible {
+        color: #fff;
+        background-size: 100% 2px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #87ceeb;
+        outline-offset: 4px;
+        border-radius: 4px;
       }
     }
   }
@@ -85,11 +125,23 @@
   &__contact-link {
     display: inline-flex !important;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
 
-    // Íconos de contacto en un círculo, como en las categorías
+    // Íconos de contacto dentro de un círculo celeste
     svg {
       flex-shrink: 0;
+      box-sizing: content-box;
+      padding: 7px;
+      border-radius: 50%;
+      background: rgba(52, 152, 219, 0.22);
+      color: #9fd6f7;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    &:hover svg,
+    &:focus-visible svg {
+      background: #3498db;
+      color: #fff;
     }
 
     &--plain {
@@ -99,15 +151,47 @@
 
   // ===== Barra de abajo =====
   &__bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px dotted rgba(255, 255, 255, 0.18);   // línea de puntitos, como el borde de una hoja de stickers
     padding-top: 1.25rem;
     text-align: center;
   }
 
+  // Botón de arrepentimiento: bien visible, como pide la norma
+  &__regret {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #2c3e50;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 3px 0 rgba(52, 152, 219, 0.7);   // mismo "relieve" que el logo
+    transition: background 0.15s ease, transform 0.15s ease;
+
+    svg {
+      flex-shrink: 0;
+      color: #3498db;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: #87ceeb;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+  }
+
   &__copyright {
     margin: 0;
-    font-size: 0.85rem;
-    color: #8294a5;
+    font-size: 0.9rem;
+    color: #9fb0c0;
     letter-spacing: 0.3px;
   }
 }
@@ -134,8 +218,13 @@
 // ===== Celular =====
 @media (max-width: 560px) {
   .footer {
-    padding: 1.75rem 1rem 1rem;
-    letter-spacing: 0.02em;   // el body usa 0.08em: en pantallas angostas ensancha demasiado
+    padding: 2rem 1rem 1rem;
+    letter-spacing: 0.02em;   // el body usa 0.04em: en pantallas angostas ensancha demasiado
+
+    &::before {
+      top: -23px;
+      height: 24px;
+    }
 
     &__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));   // Explorá y Contacto lado a lado; minmax(0,…) deja que se achiquen en pantallas angostas
@@ -151,24 +240,24 @@
     }
 
     &__logo {
-      font-size: 1.35rem;
+      font-size: 1.6rem;
       margin-bottom: 0.4rem;
     }
 
     &__tagline {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       line-height: 1.45;
       margin: 0 auto 0.75rem;
     }
 
     &__secure {
-      font-size: 0.75rem;
-      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
     }
 
     &__col {
       h4 {
-        font-size: 0.75rem;
+        font-size: 1rem;
         margin-bottom: 0.5rem;
       }
 
@@ -179,12 +268,9 @@
 
       // Altura suficiente para tocar con el dedo, pero sin ocupar tanto espacio
       a {
-        font-size: 0.88rem;
+        font-size: 0.95rem;
         padding: 0.45rem 0;
-
-        &:hover {
-          transform: none;
-        }
+        background-position: 0 calc(100% - 0.3rem);   // el subrayado queda pegado al texto
       }
     }
 
@@ -193,7 +279,16 @@
     }
 
     &__copyright {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
     }
+  }
+}
+
+// Si la persona pidió menos movimiento en su sistema, se apagan las transiciones
+@media (prefers-reduced-motion: reduce) {
+  .footer__col a,
+  .footer__contact-link svg,
+  .footer__regret {
+    transition: none;
   }
 }

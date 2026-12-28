@@ -1,12 +1,12 @@
 import CartWidget from "./CartWidget";
 import Spinner from './Spinner';
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   Menu, X, ChevronDown, Home, Sparkles, Package, MessageCircle,
-  ShoppingCart, Bookmark, Palette, FolderOpen, ShieldCheck,
+  ShoppingCart, Bookmark, Palette, FolderOpen, ShieldCheck, Flame, Gem,
 } from 'lucide-react';
 import { useCart } from '../context/CartContextValue';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import '../sass/NavBar.scss';
 
 // Usuario público de Instagram de la tienda (el mismo que usa el footer)
@@ -14,10 +14,11 @@ const INSTAGRAM_USER = 'metele.stickers';
 
 // Los links viven en listas, así el menú de escritorio y el de celular
 // usan los mismos datos y no hay que cambiar dos veces cada vez que agregás una categoría.
+// El ícono solo se usa en el menú de escritorio.
 const ESPECIALES = [
-  { to: '/category/tornasolados', label: 'Tornasolados' },
-  { to: '/category/mas-vendidos', label: 'Más Vendidos' },
-  { to: '/category/unicos', label: 'Únicos' },
+  { to: '/category/tornasolados', label: 'Tornasolados', Icon: Sparkles },
+  { to: '/category/mas-vendidos', label: 'Más Vendidos', Icon: Flame },
+  { to: '/category/unicos', label: 'Únicos', Icon: Gem },
 ];
 
 const CATEGORIAS_STICKERS = [
@@ -40,7 +41,7 @@ const CATEGORIAS_STICKERS = [
   { to: '/category/disney', label: 'Disney' },
 ];
 
-// Cada uno con su ícono, para el panel de celular
+// Cada uno con su ícono, para el panel de celular y el menú de escritorio
 const OTROS_PRODUCTOS = [
   { to: '/category/por-mayor', label: 'Por mayor', Icon: ShoppingCart },
   { to: '/category/planchitas', label: 'Planchitas', Icon: Bookmark },
@@ -79,6 +80,7 @@ const Accordion = ({ id, Icon, label, open, onToggle, children }) => (
 
 const NavBar = () => {
   const { cartQuantity } = useCart();
+  const location = useLocation();
   const [loading, setLoading] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -87,8 +89,26 @@ const NavBar = () => {
   const [openSection, setOpenSection] = useState(null); // 'especiales' | 'productos' | null
   const [stickersOpen, setStickersOpen] = useState(false);
 
+  // Menú desplegable de escritorio
+  const [desktopMenu, setDesktopMenu] = useState(null); // 'especiales' | 'productos' | null
+  const [stickersSub, setStickersSub] = useState(false); // panel grande de categorías
+  const desktopRef = useRef(null);
+
   const closeMenu = () => setMenuOpen(false);
   const toggleSection = (name) => setOpenSection((prev) => (prev === name ? null : name));
+
+  const closeDesktop = () => {
+    setDesktopMenu(null);
+    setStickersSub(false);
+  };
+  const openDesktop = (name) => {
+    setDesktopMenu(name);
+    if (name !== 'productos') setStickersSub(false);
+  };
+  // Con el teclado: si el foco sale del menú, se cierra
+  const handleBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) closeDesktop();
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -109,11 +129,23 @@ const NavBar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Con el menú abierto: la página de atrás no se scrollea y Escape lo cierra
+  // Cada vez que cambia la página, se cierran los menús
+  useEffect(() => {
+    setDesktopMenu(null);
+    setStickersSub(false);
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  // Con el menú de celular abierto: la página de atrás no se scrollea.
+  // Escape cierra tanto el panel de celular como los desplegables de escritorio.
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     const onKey = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setDesktopMenu(null);
+        setStickersSub(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -121,6 +153,23 @@ const NavBar = () => {
       window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
+
+  // Un clic (o toque) fuera del menú de escritorio lo cierra
+  useEffect(() => {
+    if (!desktopMenu) return undefined;
+    const onPointerDown = (e) => {
+      if (desktopRef.current && !desktopRef.current.contains(e.target)) {
+        setDesktopMenu(null);
+        setStickersSub(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+    };
+  }, [desktopMenu]);
 
   return (
     <>
@@ -137,31 +186,113 @@ const NavBar = () => {
         </button>
 
         {/* Links izquierda (escritorio) */}
-        <ul className="nav-links left">
+        <ul className="nav-links left" ref={desktopRef}>
           <li>
             <NavLink to="/" className="nav-link">Inicio</NavLink>
           </li>
-          <li className="dropdown">
-            <NavLink to="/especiales" className="nav-link">Especiales</NavLink>
+
+          {/* Especiales */}
+          <li
+            className={`dropdown ${desktopMenu === 'especiales' ? 'is-open' : ''}`}
+            onMouseEnter={() => openDesktop('especiales')}
+            onMouseLeave={closeDesktop}
+            onFocus={() => openDesktop('especiales')}
+            onBlur={handleBlur}
+          >
+            <NavLink
+              to="/especiales"
+              className="nav-link"
+              aria-haspopup="true"
+              aria-expanded={desktopMenu === 'especiales'}
+              onClick={closeDesktop}
+            >
+              Especiales
+            </NavLink>
             <ul className="dropdown-menu">
-              {ESPECIALES.map(({ to, label }) => (
-                <li key={to}><NavLink to={to}>{label}</NavLink></li>
+              {ESPECIALES.map(({ to, label, Icon }) => (
+                <li key={to}>
+                  <NavLink to={to} className="dropdown-item" onClick={closeDesktop}>
+                    <Icon size={18} strokeWidth={2.2} />
+                    <span>{label}</span>
+                  </NavLink>
+                </li>
               ))}
             </ul>
           </li>
-          <li className="dropdown">
-            <NavLink to="/productos" className="nav-link">Productos</NavLink>
+
+          {/* Productos */}
+          <li
+            className={`dropdown ${desktopMenu === 'productos' ? 'is-open' : ''}`}
+            onMouseEnter={() => openDesktop('productos')}
+            onMouseLeave={closeDesktop}
+            onFocus={() => openDesktop('productos')}
+            onBlur={handleBlur}
+          >
+            <NavLink
+              to="/productos"
+              className="nav-link"
+              aria-haspopup="true"
+              aria-expanded={desktopMenu === 'productos'}
+              onClick={closeDesktop}
+            >
+              Productos
+            </NavLink>
             <ul className="dropdown-menu">
-              <li className="dropdown">
-                <NavLink to="/categorias" className="nav-link">Stickers  </NavLink>
-                <ul className="dropdown-menu">
-                  {CATEGORIAS_STICKERS.map(({ to, label }) => (
-                    <li key={to}><NavLink to={to}>{label}</NavLink></li>
-                  ))}
-                </ul>
+              {/* Stickers: abre el panel grande con las categorías */}
+              <li
+                className={`sub-dropdown ${stickersSub ? 'is-open' : ''}`}
+                onMouseEnter={() => setStickersSub(true)}
+                onMouseLeave={() => setStickersSub(false)}
+                onFocus={() => setStickersSub(true)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setStickersSub(false);
+                }}
+              >
+                <NavLink
+                  to="/categorias"
+                  className="dropdown-item has-sub"
+                  aria-haspopup="true"
+                  aria-expanded={stickersSub}
+                  onClick={closeDesktop}
+                >
+                  <FolderOpen size={18} strokeWidth={2.2} />
+                  <span>Stickers</span>
+                </NavLink>
+
+                <div className="mega-menu">
+                  <div className="mega-menu__header">
+                    <span className="mega-menu__title">Stickers por categoría</span>
+                    <NavLink to="/categorias" className="mega-menu__all" onClick={closeDesktop}>
+                      Ver todas
+                    </NavLink>
+                    <button
+                      type="button"
+                      className="mega-menu__close"
+                      onClick={closeDesktop}
+                      aria-label="Cerrar el menú de categorías"
+                    >
+                      <X size={18} strokeWidth={2.6} />
+                    </button>
+                  </div>
+                  <ul className="mega-menu__list">
+                    {CATEGORIAS_STICKERS.map(({ to, label }) => (
+                      <li key={to}>
+                        <NavLink to={to} className="dropdown-item" onClick={closeDesktop}>
+                          {label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
-              {OTROS_PRODUCTOS.map(({ to, label }) => (
-                <li key={to}><NavLink to={to}>{label}</NavLink></li>
+
+              {OTROS_PRODUCTOS.map(({ to, label, Icon }) => (
+                <li key={to}>
+                  <NavLink to={to} className="dropdown-item" onClick={closeDesktop}>
+                    <Icon size={18} strokeWidth={2.2} />
+                    <span>{label}</span>
+                  </NavLink>
+                </li>
               ))}
             </ul>
           </li>
