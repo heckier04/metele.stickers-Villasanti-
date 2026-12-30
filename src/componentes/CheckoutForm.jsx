@@ -1,17 +1,21 @@
 import { useState } from "react";
+import { Package, MapPin } from "lucide-react";
 import { useCart } from "../context/CartContextValue";
 import "../sass/CheckoutForm.scss";
 
 // Puntos de retiro fijos. Cuando quieras hacerlos editables desde el
 // admin, esto se reemplaza por una lectura a Firestore (colección "puntosRetiro").
+// Cada punto tiene que tener un id DISTINTO: con ids repetidos no se podía elegir el segundo.
 const PUNTOS_RETIRO = [
-  { id: "Barracas", nombre: "Barracas · av.Montes de Oca 1710 ", horario: "Mar y jue 17-19h" },
-  { id: "Barracas", nombre: "Barracas · Plaza Colombia", horario: "Sáb 11-13h" },
+  { id: "montes-de-oca", nombre: "Barracas · Av. Montes de Oca 1710", horario: "Mar y jue 17-19h" },
+  { id: "plaza-colombia", nombre: "Barracas · Plaza Colombia", horario: "Sáb 11-13h" },
 ];
 
 // Costo de envío fijo por ahora. Cuando conectes Correo Argentino / Envíopack,
 // esto se reemplaza por una consulta real según el código postal.
 const COSTO_ENVIO_FIJO = 1500;
+
+const money = (n) => `$${Number(n || 0).toLocaleString("es-AR")}`;
 
 // entrega y setEntrega vienen de Checkout.jsx, así el resumen se actualiza en vivo
 const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
@@ -51,8 +55,9 @@ const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
   };
 
   const totalConEnvio = cartTotal() + entrega.costo;
+  const pagaConMP = formData.paymentMethod === "mp";
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsProcessing(true);
 
@@ -65,11 +70,14 @@ const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
       entrega,
     };
 
-    setTimeout(() => {
-      onSubmit(dataCompleta);
+    try {
+      await onSubmit(dataCompleta);
+    } finally {
       setIsProcessing(false);
-    }, 2000);
+    }
   };
+
+  const iconoBoton = { verticalAlign: "-3px", marginRight: "0.4rem" };
 
   return (
     <div className="checkout-form">
@@ -84,14 +92,16 @@ const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
               className={`delivery-toggle__btn ${entrega.tipo === "domicilio" ? "active" : ""}`}
               onClick={seleccionarDomicilio}
             >
-              📦 Envío a domicilio
+              <Package size={18} style={iconoBoton} aria-hidden="true" />
+              Envío a domicilio
             </button>
             <button
               type="button"
               className={`delivery-toggle__btn ${entrega.tipo === "punto" ? "active" : ""}`}
               onClick={() => seleccionarPunto()}
             >
-              📍 Punto de retiro
+              <MapPin size={18} style={iconoBoton} aria-hidden="true" />
+              Punto de retiro
             </button>
           </div>
         </div>
@@ -126,7 +136,7 @@ const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
               </div>
             </div>
             <p className="delivery-note">
-              Envío por Correo Argentino: ${COSTO_ENVIO_FIJO} · llega en 3-5 días hábiles
+              Envío por Correo Argentino: {money(COSTO_ENVIO_FIJO)} · llega en 3-5 días hábiles
             </p>
           </>
         ) : (
@@ -165,15 +175,29 @@ const CheckoutForm = ({ onSubmit, entrega, setEntrega }) => {
         </div>
 
         <div className="form-group">
-          <select name="paymentMethod" value={formData.paymentMethod} onChange={handleChange}>
+          <select
+            name="paymentMethod"
+            value={formData.paymentMethod}
+            onChange={handleChange}
+            aria-label="Medio de pago"
+          >
             <option value="mp">Mercado Pago</option>
             <option value="transfer">Transferencia</option>
           </select>
+          <p className="delivery-note">
+            {pagaConMP
+              ? "Pagás de forma segura en Mercado Pago."
+              : "Hacés el pedido y después transferís. En el próximo paso te mostramos cómo."}
+          </p>
         </div>
 
         <button type="submit" className="submit-button" disabled={isProcessing}>
           {isProcessing && <div className="loading-spinner"></div>}
-          {isProcessing ? "Procesando..." : `Pagar $${totalConEnvio.toFixed(2)}`}
+          {isProcessing
+            ? "Procesando..."
+            : pagaConMP
+              ? `Pagar ${money(totalConEnvio)} con Mercado Pago`
+              : `Hacer pedido por ${money(totalConEnvio)}`}
         </button>
 
       </form>

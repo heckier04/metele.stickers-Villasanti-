@@ -5,8 +5,12 @@ import CheckoutSummary from "./CheckoutSummary";
 import { useCart } from "../context/CartContextValue";
 import { db } from "../../firebase/firebase";
 import { collection, addDoc, doc, getDoc } from "firebase/firestore";
+import { getFunctions, httpsCallable } from "firebase/functions";
 import { useNavigate } from "react-router-dom";
 import "../sass/checkout.scss";
+
+// Las funciones de pago (createPreference y mercadoPagoWebhook) están en us-central1
+const functions = getFunctions(undefined, "us-central1");
 
 const Checkout = () => {
   const { cart, clear } = useCart();
@@ -82,29 +86,33 @@ const Checkout = () => {
       };
 
       const orderRef = await addDoc(collection(db, "orders"), orderData);
-      console.log("Orden pendiente creada con ID:", orderRef.id);
 
-      // El carrito se limpia porque la orden ya quedó registrada.
-      // El STOCK y el estado "paid" se actualizan recién cuando se
-      // confirma el pago (ver confirmOrderPayment en utils/orders.js).
-      clear();
-
-      if (formData.paymentMethod === "transfer") {
-        // Flujo transferencia: redirige a WhatsApp con el ID de orden
-        // para que el comprador mande el comprobante.
-        const mensaje = encodeURIComponent(
-          `¡Hola! Ya transferí el pedido #${orderRef.id} por un total de $${orderData.total}. Te paso el comprobante.`
-        );
-        window.open(`https://wa.me/5491159122844?text=${mensaje}`, "_blank");
+      // 3a. Mercado Pago: se pide el link de pago y se lleva a la persona a pagar.
+      // El carrito NO se vacía acá: se vacía cuando vuelve con el pago hecho
+      // (ver PedidoResultado). Si no paga, el carrito sigue como estaba.
+      if (formData.paymentMethod === "mp") {
+        try {
+          const crearPreferencia = httpsCallable(functions, "createPreference");
+          const { data } = await crearPreferencia({ orderId: orderRef.id });
+          if (!data?.initPoint) throw new Error("Mercado Pago no devolvió el link de pago.");
+          window.location.href = data.initPoint;
+        } catch (mpError) {
+          console.error("Error creando el pago en Mercado Pago:", mpError);
+          alert(
+            "No pudimos conectar con Mercado Pago. Tu carrito sigue como estaba: probá de nuevo en un momento o elegí transferencia."
+          );
+        }
+        return;
       }
 
-      alert(
-        `¡Pedido recibido! ID: ${orderRef.id}. Queda pendiente de confirmación de pago.`
-      );
-      navigate("/");
+      // 3b. Transferencia: el pedido quedó registrado. Se vacía el carrito y se
+      // muestra una pantalla con el número de pedido y el botón de WhatsApp para
+      // mandar el comprobante (sin ventanas emergentes, que Safari bloquea).
+      clear();
+      navigate(`/pedido-pendiente?metodo=transfer&id=${orderRef.id}&total=${orderData.total}`);
     } catch (error) {
       console.error("Error procesando el pedido:", error);
-      alert("Ocurrió un error al procesar el pedido.");
+      alert("Ocurrió un error al procesar el pedido. Probá de nuevo en un momento.");
     }
   };
 

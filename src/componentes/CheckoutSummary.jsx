@@ -1,6 +1,8 @@
 import { useCart } from "../context/CartContextValue";
 import '../sass/CheckoutSummary.scss';
 
+const money = (n) => `$${Number(n || 0).toLocaleString("es-AR")}`;
+
 const CheckoutSummary = ({ costoEnvio = 0, tipoEntrega = "domicilio" }) => {
   const { cart, cartTotal } = useCart();
 
@@ -10,23 +12,23 @@ const CheckoutSummary = ({ costoEnvio = 0, tipoEntrega = "domicilio" }) => {
       {cart.map((item) => (
         <div key={item.id} className="checkout-item">
           <span>{item.name} (x{item.quantity})</span>
-          <span>${(item.price * item.quantity).toFixed(2)}</span>
+          <span>{money(item.price * item.quantity)}</span>
         </div>
       ))}
 
       <div className="checkout-subtotal">
         <span>Subtotal:</span>
-        <span>${cartTotal().toFixed(2)}</span>
+        <span>{money(cartTotal())}</span>
       </div>
 
       <div className="checkout-shipping">
         <span>{tipoEntrega === "domicilio" ? "Envío:" : "Retiro en punto:"}</span>
-        <span>{costoEnvio === 0 ? "Gratis" : `$${costoEnvio.toFixed(2)}`}</span>
+        <span>{costoEnvio === 0 ? "Gratis" : money(costoEnvio)}</span>
       </div>
 
       <div className="checkout-total">
         <span>Total:</span>
-        <span>${(cartTotal() + costoEnvio).toFixed(2)}</span>
+        <span>{money(cartTotal() + costoEnvio)}</span>
       </div>
     </div>
   );
