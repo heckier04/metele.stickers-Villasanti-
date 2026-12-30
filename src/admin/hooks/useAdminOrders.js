@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
+import {
+  collection, onSnapshot, query, orderBy, doc, updateDoc, serverTimestamp,
+} from 'firebase/firestore';
 import { db } from '../../../firebase/firebase';
 import { confirmOrderPayment, cancelOrder } from '../../utils/orders'; // ajustar si moviste orders.js
 
@@ -20,6 +22,7 @@ export const useAdminOrders = () => {
       },
       (error) => {
         console.error('Error escuchando órdenes:', error);
+        setActionError(`No se pudieron cargar los pedidos: ${error.message}`);
         setLoading(false);
       }
     );
@@ -51,6 +54,22 @@ export const useAdminOrders = () => {
     }
   };
 
+  // Avance de un pedido ya pagado: to_prepare | preparing | shipped | delivered.
+  // Va en un campo aparte ("fulfillmentStatus") para no tocar el estado del pago ("status"),
+  // que también lo usa el webhook de Mercado Pago.
+  const updateFulfillment = async (orderId, value) => {
+    setActionError(null);
+    try {
+      await updateDoc(doc(db, 'orders', orderId), {
+        fulfillmentStatus: value,
+        fulfillmentUpdatedAt: serverTimestamp(),
+      });
+    } catch (error) {
+      console.error('Error actualizando el estado del pedido:', error);
+      setActionError(`No se pudo actualizar el estado del pedido: ${error.message}`);
+    }
+  };
+
   return {
     orders,
     pendingOrders,
@@ -60,5 +79,6 @@ export const useAdminOrders = () => {
     actionError,
     confirmOrder,
     rejectOrder,
+    updateFulfillment,
   };
 };

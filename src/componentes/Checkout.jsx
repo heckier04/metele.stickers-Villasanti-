@@ -95,7 +95,7 @@ const Checkout = () => {
         const mensaje = encodeURIComponent(
           `¡Hola! Ya transferí el pedido #${orderRef.id} por un total de $${orderData.total}. Te paso el comprobante.`
         );
-        window.open(`https://wa.me/TUNUMERO?text=${mensaje}`, "_blank");
+        window.open(`https://wa.me/5491159122844?text=${mensaje}`, "_blank");
       }
 
       alert(
